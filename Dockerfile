@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
-# Patched Eigen ASB 5.0.5 with the Monero SuperAtomic 1% maker developer tip.
+# Patched Eigen ASB 5.1.0 with the Monero SuperAtomic 1% maker developer tip.
 # Built from github.com/brainchainz/eigenwallet-core (GPLv3). Source of the patch:
 # swap-env/src/defaults.rs (tip address) + swap-asb/src/main.rs (1% floor) +
 # swap-controller-api + swap/src/asb/rpc/server.rs (unlocked balance in RPC,
 # withdraw_xmr, monero_history).
 # Public base (ghcr, multi-arch, digest-pinned; built by the
 # "Build SuperSwap asb image" workflow from swap-asb/Dockerfile).
-FROM ghcr.io/brainchainz/asb:5.0.5-1pct@sha256:d5527e414aee842cc460fdf8cc11b86bb01807ad3a5fd05304ee26915768aee4 AS asb-base
+FROM ghcr.io/brainchainz/asb:5.1.0-1pct@sha256:d9b022786706d7ac3233b64145e888509c214be32017eb3b36c33c76532ed78c AS asb-base
 
 FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS dashboard
 WORKDIR /app
